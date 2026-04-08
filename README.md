@@ -1,235 +1,234 @@
-# 股票分析系统 (Stock Analyzer)
+# A-Share Multi-Factor Quantitative Stock Selection System
 
-一个完整的股票数据分析、回测和可视化系统。
+## Overview
 
-## 项目结构
+This project is a production-oriented multi-factor quantitative stock selection system for the China A-share market. It integrates data ingestion, factor modeling, portfolio construction, and backtesting into a unified pipeline, with a focus on robustness, interpretability, and deployability.
+
+The system is designed for small-to-mid-sized quantitative funds and research teams seeking a modular and extensible framework for equity selection.
+
+---
+
+## Key Features
+
+### 1. Multi-Source Data Integration
+
+* Market data: Tushare (OHLCV)
+* Valuation & turnover: Baostock
+* Market cap & fund flow: Akshare (Baidu API)
+* Financial statements: income, balance sheet, cash flow
+
+### 2. Factor Model (20 Factors)
+
+Covers major factor families:
+
+* Value: EP, BP, SP
+* Growth: revenue, net profit
+* Quality: ROE, gross margin, cashflow quality
+* Risk: volatility, beta, leverage
+* Momentum & Reversal
+* Liquidity & Turnover
+
+Dynamic factor selection is applied using:
+
+* RankIC
+* ICIR (rolling 12 months)
+* Momentum-based scoring with failure probability adjustment
+
+### 3. Cross-Sectional Stock Pooling
+
+* Large Cap: Top 300 by market cap
+* Mid Cap: 301–800
+* Small Cap: 801+
+
+Each pool uses:
+
+* Independent factor validity filtering
+* Blacklist mechanisms
+* Adaptive factor selection
+
+### 4. Portfolio Construction
+
+* Score-based ranking within each pool
+* Turnover constraints:
+
+  * Buffer mechanism for existing holdings
+  * Replacement threshold for new entries
+* Risk filtering:
+
+  * ST stocks excluded
+  * Minimum market cap threshold
+  * IPO seasoning filter
+
+### 5. Backtesting Framework
+
+* Monthly rebalancing
+* Transaction cost modeling (0.04% round-trip)
+* Benchmark comparison
+* Metrics:
+
+  * Annualized return
+  * Sharpe ratio
+  * Max drawdown
+  * Information ratio
+
+### 6. Visualization Dashboard (Dash + Plotly)
+
+* Portfolio performance overview
+* Factor analytics (in progress)
+* Portfolio holdings (in progress)
+
+---
+
+## Backtest Performance (2021-01 to 2026-02)
+
+| Metric             | Large  | Mid    | Small  | Combined |
+| ------------------ | ------ | ------ | ------ | -------- |
+| Annual Return      | 23.09% | 11.79% | 27.01% | 23.17%   |
+| Excess Return      | 26.51% | 15.21% | 30.43% | 26.59%   |
+| Sharpe Ratio       | 0.24   | 0.36   | 0.88   | 0.52     |
+| Max Drawdown       | 29.17% | 22.30% | 33.49% | 21.13%   |
+| Information Ratio  | 0.48   | 1.11   | 1.31   | 0.79     |
+| Win Rate (Monthly) | 54.8%  | 54.8%  | 74.2%  | 66.1%    |
+
+> Note: Large-cap portfolio volatility anomaly (~84%) is under investigation.
+
+---
+
+## System Architecture
 
 ```
-4-stock-analyzer/
-├── data/           # 数据获取、清洗和存储
-├── analysis/       # 技术指标计算和选股策略
-├── backtest/       # 策略回测模块
-├── web/            # Flask Web应用
-├── scheduler/      # 定时任务调度
-├── .env.example    # 环境变量模板
-├── .env            # 实际配置（gitignore）
-├── .gitignore
+data layer  →  factor engine  →  selection engine  →  backtest  →  dashboard
+```
+
+* **Data Layer**: ingestion, cleaning, validation
+* **Factor Engine**: factor computation + evaluation
+* **Selection Engine**: dynamic factor selection + stock scoring
+* **Backtest Engine**: portfolio simulation
+* **Dashboard**: visualization and monitoring
+
+---
+
+## Project Structure (Production-Oriented)
+
+```
+stock-quant-system/
+│
+├── data/                     # Data ingestion layer
+│   ├── stock_daily_update.py
+│   ├── fetch_market_cap.py
+│   ├── fetch_financial.py
+│   ├── fetch_margin_trading.py
+│   ├── fetch_fund_flow.py
+│   └── quality_monitor.py
+│
+├── analysis/                 # Core quantitative engine
+│   ├── factor_calculator.py
+│   ├── dynamic_factor_engine.py
+│   ├── stock_selector.py
+│   ├── backtest.py
+│   └── signal_monitor.py
+│
+├── web/                      # Visualization layer (Dash)
+│   ├── app.py
+│   ├── layouts/
+│   └── callbacks/
+│
+├── configs/                  # Configuration files
+│   ├── factor_direction.json
+│   └── repair_policy.json
+│
+├── scripts/                  # Task orchestration
+│   └── run_month_end.bat
+│
+├── docs/                     # Documentation (recommended)
+│   ├── architecture.md
+│   └── factor_methodology.md
+│
+├── .env.example              # Environment variable template
 ├── requirements.txt
-└── README.md
+├── README.md
+└── .gitignore
 ```
 
-## 功能特性
+---
 
-### 1. 数据模块 (data/)
-- 股票数据获取（实时/历史）
-- 数据清洗和预处理
-- 数据存储和管理
-- 基本面数据获取
+## Setup Instructions
 
-### 2. 分析模块 (analysis/)
-- 技术指标计算（MA、MACD、RSI、BOLL等）
-- 基本面分析
-- 选股策略实现
-- 风险评估
+### 1. Environment
 
-### 3. 回测模块 (backtest/)
-- 策略回测框架
-- 绩效评估指标
-- 风险控制
-- 参数优化
+* Python 3.9+
+* MySQL
 
-### 4. Web应用 (web/)
-- 数据可视化仪表板
-- 实时监控
-- 策略配置界面
-- 回测结果展示
-
-### 5. 定时任务 (scheduler/)
-- 定时数据更新
-- 策略自动运行
-- 报告生成
-- 异常监控
-
-## 快速开始
-
-### 1. 环境配置
+### 2. Install Dependencies
 
 ```bash
-# 克隆项目
-git clone <repository-url>
-cd 4-stock-analyzer
-
-# 创建虚拟环境
-python -m venv venv
-
-# 激活虚拟环境
-# Windows
-venv\Scripts\activate
-# Linux/Mac
-source venv/bin/activate
-
-# 安装依赖
 pip install -r requirements.txt
-
-# 配置环境变量
-cp .env.example .env
-# 编辑.env文件，填入实际配置
 ```
 
-### 2. 数据库设置
+### 3. Configure Environment Variables
+
+Create `.env` file based on:
+
+```
+DB_HOST=
+DB_PORT=
+DB_USER=
+DB_PASSWORD=
+DB_NAME=
+TUSHARE_TOKEN=
+```
+
+### 4. Run Core Pipeline (Month-End)
 
 ```bash
-# 使用MySQL数据库
-# 确保MySQL服务器正在运行
-
-# 初始化数据库（创建数据库和表结构）
-python db_init.py init
-
-# 检查数据库状态
-python db_init.py status
-
-# 创建示例数据
-python db_init.py sample
-
-# 完整初始化（推荐）
-python db_init.py all
+python analysis/factor_calculator.py --date YYYY-MM-DD
+python analysis/dynamic_factor_engine.py --all
+python analysis/stock_selector.py --all
+python analysis/backtest.py
 ```
 
-### 3. 运行系统
+### 5. Launch Dashboard
 
 ```bash
-# 方法1: 分别启动各个模块
-
-# 启动Web应用（数据可视化界面）
-cd web
-python app.py
-
-# 启动定时任务调度器（后台任务）
-cd scheduler
-python scheduler.py
-
-# 方法2: 使用生产环境部署（推荐）
-# 可以使用supervisor或systemd管理多个进程
+python web/app.py
 ```
 
-## 配置说明
+---
 
-### 数据库配置 (MySQL)
-- `DB_HOST`: MySQL主机地址 (默认: localhost)
-- `DB_PORT`: MySQL端口 (默认: 3306)
-- `DB_USER`: MySQL用户名 (默认: root)
-- `DB_PASSWORD`: MySQL密码
-- `DB_NAME`: 数据库名称 (默认: stock_db)
+## Roadmap
 
-### 数据源配置 (Ashare/AKShare)
-- 使用Ashare和AKShare库获取A股市场数据
-- 无需API密钥，直接调用本地数据接口
+### High Priority
 
-### Web应用配置
-- `FLASK_SECRET_KEY`: Flask应用密钥 (用于会话安全)
-- `FLASK_DEBUG`: 调试模式 (默认: True)
-- `FLASK_HOST`: 主机地址 (默认: 0.0.0.0)
-- `FLASK_PORT`: 端口号 (默认: 5000)
+* Fix large-cap volatility anomaly
+* Complete dashboard (factor & portfolio views)
 
-### 定时任务配置
-- `SCHEDULER_TIMEZONE`: 时区设置 (默认: Asia/Shanghai)
+### Medium Priority
 
-## 模块详细说明
+* Margin trading factor integration
+* Northbound capital factor
 
-### data/ 数据模块
-- `data_fetcher.py`: 数据获取器
-- `data_cleaner.py`: 数据清洗器
-- `data_storage.py`: 数据存储
-- `data_manager.py`: 数据管理器
+### Low Priority
 
-### analysis/ 分析模块
-- `technical_indicators.py`: 技术指标计算
-- `fundamental_analysis.py`: 基本面分析
-- `screening_strategies.py`: 选股策略
-- `risk_assessment.py`: 风险评估
+* Cloud deployment
+* Authentication system
 
-### backtest/ 回测模块
-- `backtest_engine.py`: 回测引擎
-- `performance_metrics.py`: 绩效指标
-- `strategy_optimizer.py`: 策略优化器
-- `risk_controller.py`: 风险控制器
+---
 
-### web/ Web应用
-- `app.py`: Flask主应用
-- `routes/`: 路由模块
-- `templates/`: HTML模板
-- `static/`: 静态资源
-- `models.py`: 数据模型
-- `views.py`: 视图函数
+## Commercialization Notes
 
-### scheduler/ 定时任务
-- `scheduler.py`: 任务调度器
-- `tasks/`: 具体任务实现
-- `monitor.py`: 任务监控
+* Target users: small quantitative funds / research teams
+* Deployment: cloud-based (Aliyun / Tencent Cloud)
+* Pricing model: project-based + subscription
+* Data compliance: Baostock licensing constraints must be addressed
 
-## 开发指南
+---
 
-### 添加新指标
-1. 在 `analysis/technical_indicators.py` 中添加指标函数
-2. 在 `analysis/screening_strategies.py` 中实现选股逻辑
-3. 在 `backtest/backtest_engine.py` 中集成回测
+## Disclaimer
 
-### 添加新策略
-1. 定义策略类，继承基础策略接口
-2. 实现买入/卖出信号逻辑
-3. 在回测模块中注册策略
-4. 在Web界面中添加策略配置选项
+This project is for research and educational purposes only. It does not constitute investment advice.
 
-### 扩展数据源
-1. 在 `data/data_fetcher.py` 中添加新数据源类
-2. 实现数据获取接口
-3. 配置环境变量中的API密钥
+---
 
-## 测试
+## Contact
 
-```bash
-# 运行所有测试
-pytest
-
-# 运行特定模块测试
-pytest data/
-pytest analysis/
-pytest backtest/
-
-# 生成测试覆盖率报告
-pytest --cov=.
-```
-
-## 部署
-
-### Docker部署
-```bash
-# 构建镜像
-docker build -t stock-analyzer .
-
-# 运行容器
-docker run -p 5000:5000 --env-file .env stock-analyzer
-```
-
-### 生产环境建议
-1. 使用Nginx作为反向代理
-2. 配置Gunicorn或uWSGI
-3. 启用HTTPS
-4. 设置数据库备份
-5. 配置监控告警
-
-## 贡献指南
-
-1. Fork项目
-2. 创建功能分支 (`git checkout -b feature/AmazingFeature`)
-3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
-4. 推送到分支 (`git push origin feature/AmazingFeature`)
-5. 创建Pull Request
-
-## 许可证
-
-MIT License
-
-## 联系
-
-如有问题或建议，请提交Issue或联系项目维护者。
+For collaboration or deployment inquiries, please reach out via GitHub Issues or direct contact.
