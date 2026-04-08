@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>股票分析系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        nav a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: white;
+            color: #667eea;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: #1a73e8;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #1a73e8;
+        }
+
+        .feature-card p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .feature-link {
+            color: #1a73e8;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .feature-link:hover {
+            text-decoration: underline;
+        }
+
+        .dashboard-preview {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin: 3rem 0;
+        }
+
+        .dashboard-preview h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #1a73e8;
+        }
+
+        .chart-placeholder {
+            height: 300px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 1.2rem;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .action-button {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            text-decoration: none;
+            color: #333;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .action-button:hover {
+            border-color: #1a73e8;
+            transform: translateY(-2px);
+        }
+
+        .action-button i {
+            font-size: 2rem;
+            color: #1a73e8;
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #1a73e8;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #444;
+            color: #999;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">📈</span>
+                <span>股票分析系统</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="/" class="active">首页</a></li>
+                    <li><a href="/stocks">股票行情</a></li>
+                    <li><a href="/analysis">分析工具</a></li>
+                    <li><a href="/backtest">策略回测</a></li>
+                    <li><a href="/portfolio">投资组合</a></li>
+                    <li><a href="/settings">设置</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <h1>专业的股票分析与回测平台</h1>
+            <p>基于人工智能的股票数据分析、技术指标计算、策略回测和风险评估系统。为投资者提供全面的决策支持。</p>
+            <a href="/analysis" class="cta-button">开始分析</a>
+        </section>
+
+        <div class="quick-actions">
+            <a href="/stocks" class="action-button">
+                <div>📊</div>
+                <div>股票行情</div>
+                <small>实时行情、历史数据</small>
+            </a>
+            <a href="/analysis" class="action-button">
+                <div>🔍</div>
+                <div>技术分析</div>
+                <small>指标计算、图表分析</small>
+            </a>
+            <a href="/backtest" class="action-button">
+                <div>📈</div>
+                <div>策略回测</div>
+                <small>历史回测、参数优化</small>
+            </a>
+            <a href="/portfolio" class="action-button">
+                <div>💰</div>
+                <div>投资组合</div>
+                <small>组合管理、风险评估</small>
+            </a>
+        </div>
+
+        <section class="features">
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>数据获取</h3>
+                <p>支持A股市场实时行情、历史数据获取，提供多种数据源和频率选择。</p>
+                <a href="/stocks" class="feature-link">查看数据 →</a>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📈</div>
+                <h3>技术分析</h3>
+                <p>内置多种技术指标（MA、MACD、RSI、BOLL等），支持自定义指标计算。</p>
+                <a href="/analysis" class="feature-link">开始分析 →</a>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔬</div>
+                <h3>策略回测</h3>
+                <p>完整的策略回测框架，支持参数优化、绩效评估和风险控制。</p>
+                <a href="/backtest" class="feature-link">回测策略 →</a>
+            </div>
+        </section>
+
+        <section class="dashboard-preview">
+            <h2>系统概览</h2>
+            <div class="chart-placeholder">
+                股票走势图预览
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>智能选股</h3>
+                <p>基于多种选股策略（动量、价值、成长等），自动筛选优质股票。</p>
+                <a href="/screening" class="feature-link">开始选股 →</a>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>风险控制</h3>
+                <p>全面的风险评估系统，包括VaR、CVaR、最大回撤等风险指标。</p>
+                <a href="/risk" class="feature-link">风险评估 →</a>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚙️</div>
+                <h3>灵活配置</h3>
+                <p>支持自定义参数配置、策略开发和系统扩展。</p>
+                <a href="/settings" class="feature-link">系统设置 →</a>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>股票分析系统</h3>
+                <p>专业的股票分析与回测平台，为投资者提供全面的决策支持。</p>
+            </div>
+            <div class="footer-section">
+                <h3>功能模块</h3>
+                <ul>
+                    <li><a href="/stocks">股票行情</a></li>
+                    <li><a href="/analysis">技术分析</a></li>
+                    <li><a href="/backtest">策略回测</a></li>
+                    <li><a href="/portfolio">投资组合</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>开发支持</h3>
+                <ul>
+                    <li><a href="/api/docs">API文档</a></li>
+                    <li><a href="/help">使用指南</a></li>
+                    <li><a href="/contact">联系我们</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2024 股票分析系统. 保留所有权利.</p>
+            <p>本系统仅供学习和研究使用，不构成投资建议。</p>
+        </div>
+    </footer>
+
+    <script>
+        // 简单的交互效果
+        document.addEventListener('DOMContentLoaded', function() {
+            // 导航高亮
+            const currentPath = window.location.pathname;
+            const navLinks = document.querySelectorAll('nav a');
+
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPath) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+
+            // 健康检查
+            fetch('/api/health')
+                .then(response => response.json())
+                .then(data => {
+                    console.log('系统健康状态:', data);
+                })
+                .catch(error => {
+                    console.warn('健康检查失败:', error);
+                });
+
+            // 显示当前时间
+            function updateTime() {
+                const now = new Date();
+                const timeString = now.toLocaleString('zh-CN', {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                });
+
+                const timeElement = document.getElementById('current-time');
+                if (timeElement) {
+                    timeElement.textContent = timeString;
+                }
+            }
+
+            // 创建时间显示元素
+            const timeElement = document.createElement('div');
+            timeElement.id = 'current-time';
+            timeElement.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: rgba(0, 0, 0, 0.7);
+                color: white;
+                padding: 10px 15px;
+                border-radius: 5px;
+                font-size: 14px;
+                z-index: 1000;
+            `;
+            document.body.appendChild(timeElement);
+
+            updateTime();
+            setInterval(updateTime, 1000);
+        });
+    </script>
+</body>
+</html>

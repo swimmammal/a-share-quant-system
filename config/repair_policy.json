@@ -1,0 +1,58 @@
+{
+  "duplicate_data": {
+    "auto_repair": true,
+    "repair_method": "delete_older",
+    "threshold": 10
+  },
+  "missing_data": {
+    "auto_repair": true,
+    "repair_method": "trigger_refetch",
+    "max_days": 5
+  },
+  "outliers": {
+    "auto_repair": true,
+    "repair_method": "mark_suspicious",
+    "zscore_threshold": 3
+  },
+  "format_change": {
+    "auto_repair": false,
+    "alert_level": "critical"
+  },
+  "problem_severity": {
+    "P0": {
+      "description": "立即告警，暂停服务，人工介入",
+      "auto_action": "alert_only",
+      "notification": "immediate"
+    },
+    "P1": {
+      "description": "自动修复，发送报告，人工事后审查",
+      "auto_action": "repair_with_review",
+      "notification": "daily_report"
+    },
+    "P2": {
+      "description": "自动修复，记录日志",
+      "auto_action": "repair_with_log",
+      "notification": "weekly_report"
+    },
+    "P3": {
+      "description": "自动修复，静默处理",
+      "auto_action": "repair_silent",
+      "notification": "none"
+    }
+  },
+  "backup_settings": {
+    "backup_before_repair": true,
+    "backup_retention_days": 7,
+    "backup_table_suffix": "_backup_YYYYMMDD"
+  },
+  "cascade_settings": {
+    "enable_cascade_delete": false,
+    "cascade_tables": ["factor_values", "stock_selection"]
+  },
+  "notification_settings": {
+    "enabled": false,
+    "channels": ["email", "wechat"],
+    "email_recipients": [],
+    "wechat_webhook": ""
+  }
+}

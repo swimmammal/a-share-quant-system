@@ -1,0 +1,23 @@
+{
+  "value_ep": 1,
+  "value_bp": 1,
+  "value_sp": 1,
+  "growth_revenue": 1,
+  "growth_netprofit": 1,
+  "roe": 1,
+  "gross_margin": 1,
+  "cashflow_quality": 1,
+  "ltreversal": 1,
+  "leverage": 1,
+  "earningvar": -1,
+  "size": -1,
+  "beta_21d": -1,
+  "momentum_1m": -1,
+  "momentum_6m": -1,
+  "reversal_5d": 1,
+  "volatility_1m": -1,
+  "volatility_3m": -1,
+  "turnover_3m": -1,
+  "midcap": 1,
+  "margin_flow": -1
+}

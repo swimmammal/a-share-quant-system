@@ -1,0 +1,23 @@
+# 股票分析系统依赖包（简化版）
+
+# 数据获取和分析
+baostock>=0.8.0
+akshare>=1.12.0
+pandas==2.1.4
+pandas-ta==0.3.14b0
+
+# 数据库
+pymysql==1.1.0
+
+# Web框架
+Flask==2.3.3
+APScheduler==3.10.4
+dash>=2.14.0
+dash-bootstrap-components>=1.5.0
+
+# 数据可视化
+matplotlib>=3.7.0
+plotly>=5.18.0
+
+# 环境配置
+python-dotenv==1.0.0
