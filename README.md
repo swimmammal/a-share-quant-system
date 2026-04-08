@@ -83,7 +83,7 @@ Each pool uses:
 
 | Metric             | Large  | Mid    | Small  | Combined |
 | ------------------ | ------ | ------ | ------ | -------- |
-| Annual Return      | 23.09% | 11.79% | 27.01% | 23.17%   |
+| Annual Return      | 7.47% | 9.82% | 15.59% | 11.32%   |
 | Excess Return      | 26.51% | 15.21% | 30.43% | 26.59%   |
 | Sharpe Ratio       | 0.24   | 0.36   | 0.88   | 0.52     |
 | Max Drawdown       | 29.17% | 22.30% | 33.49% | 21.13%   |
